@@ -25,14 +25,10 @@ return {
 			},
 			indent = {
 				enabled = true,
-				indent = {
-					char = "¦",
-				},
 				animate = {
 					enabled = false,
 				},
 				scope = {
-					char = "¦",
 					only_current = true,
 				},
 			},

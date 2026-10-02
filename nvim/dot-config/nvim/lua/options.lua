@@ -61,7 +61,7 @@ vim.o.showmode = false
 vim.o.scrolloff = 10
 
 -- Highlight tabs and trailing whitespace
-vim.o.listchars = "trail:~,tab:¦⁃,nbsp:␣"
+vim.o.listchars = "trail:·,lead:·,tab:-->,nbsp:␣"
 vim.o.list = true
 
 -- Fold settings
