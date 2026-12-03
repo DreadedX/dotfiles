@@ -1,8 +1,13 @@
-if (( ! $+commands[mise] )); then
+if (( $+commands[mise] )); then
+  _mise_bin=$commands[mise]
+elif [[ -x ~/.local/bin/mise ]]; then
+  _mise_bin=~/.local/bin/mise
+else
   return
 fi
 
 # Load mise hooks
+# NOTE: Using zsh-defer is the reason for the copy of the oh-my-zsh plugin
 zsh-defer -a _evalcache mise activate zsh
 
 # If the completion file doesn't exist yet, we need to autoload it and
@@ -13,5 +18,13 @@ if [[ ! -f "$ZSH_CACHE_DIR/completions/_mise" ]]; then
   _comps[mise]=_mise
 fi
 
-# Generate and load mise completion
-mise completion zsh >| "$ZSH_CACHE_DIR/completions/_mise" &|
+# Generate completion only when missing/empty or stale relative to the mise binary.
+if [[ ! -s "$ZSH_CACHE_DIR/completions/_mise" || "$_mise_bin" -nt "$ZSH_CACHE_DIR/completions/_mise" ]]; then
+  zmodload -F zsh/files b:zf_mv
+  () {
+    local TMPPREFIX="$ZSH_CACHE_DIR/completions/._mise"
+    zf_mv -f -- =( "$_mise_bin" completion zsh ) "$ZSH_CACHE_DIR/completions/_mise"
+  } &|
+fi
+
+unset _mise_bin
