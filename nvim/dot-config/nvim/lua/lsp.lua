@@ -75,20 +75,33 @@ local function on_attach(client, bufnr)
 	end
 
 	-- Highlight references under cursor
-	-- if client:supports_method(methods.textDocument_documentHighlight) then
-	-- 	local lsp_hover_hl = vim.api.nvim_create_augroup("LspHoverHighlight", { clear = false })
-	-- 	vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-	-- 		buffer = bufnr,
-	-- 		group = lsp_hover_hl,
-	-- 		callback = vim.lsp.buf.document_highlight,
-	-- 	})
-	--
-	-- 	vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
-	-- 		buffer = bufnr,
-	-- 		group = lsp_hover_hl,
-	-- 		callback = vim.lsp.buf.clear_references,
-	-- 	})
-	-- end
+	if client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+		local highlight_augroup = vim.api.nvim_create_augroup("LspHoverHighlight", { clear = false })
+
+		-- Clear existing buffer-local autocmds in this group to prevent duplicates
+		vim.api.nvim_clear_autocmds({ group = highlight_augroup, buffer = bufnr })
+
+		vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+			buffer = bufnr,
+			group = highlight_augroup,
+			callback = vim.lsp.buf.document_highlight,
+		})
+		vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+			buffer = bufnr,
+			group = highlight_augroup,
+			callback = vim.lsp.buf.clear_references,
+		})
+
+		-- Cleanup
+		vim.api.nvim_create_autocmd("LspDetach", {
+			group = highlight_augroup,
+			buffer = bufnr,
+			callback = function()
+				vim.lsp.buf.clear_references()
+				vim.api.nvim_clear_autocmds({ group = highlight_augroup, buffer = bufnr })
+			end,
+		})
+	end
 end
 
 vim.diagnostic.config({
