@@ -10,6 +10,7 @@ git-delta
 paru
 rg
 zoxide
+tpack
 ```
 
 ### Useful
