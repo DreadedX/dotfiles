@@ -3,7 +3,7 @@ local ensure_installed = {
 	-- LSP
 	"typos_lsp",
 	"clangd",
-	"basedpyright",
+	"ty",
 	"lua_ls",
 	{
 		"gopls",
