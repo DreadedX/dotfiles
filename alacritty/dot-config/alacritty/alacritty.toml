@@ -5,6 +5,14 @@ TERM = "xterm-256color"
 [font]
 size = 10
 
+[font.offset]
+# Add line height to make font a bit easier to read
+y = 1
+
+[font.glyph_offset]
+# Nudge glyph up to make underlines easier to see
+y = 1
+
 [font.normal]
 family = "Hack Nerd Font"
 
