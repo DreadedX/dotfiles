@@ -2,13 +2,17 @@
 --- @module "lazy"
 --- @type LazySpec
 return {
-	"mrjones2014/smart-splits.nvim",
+	"smart-splits-nvim/smart-splits.nvim",
 	event = "VeryLazy",
 	--- @module "smart-splits"
 	--- @type SmartSplitsConfig
 	opts = {
-		at_edge = "stop",
-		cursor_follows_swapped_bufs = true,
+		mux = { backend = "smart-splits-backend-tmux" },
+		move = { at_edge = "stop" },
+		swap = { move_cursor = true },
+	},
+	dependencies = {
+		{ "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
 	},
 	init = function()
 		vim.keymap.set("n", "<M-h>", function()
